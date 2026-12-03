@@ -1,0 +1,9 @@
+cadquery>=2.4
+pydantic>=2.0
+PyYAML>=6.0
+Pint>=0.24
+numpy>=2.0
+scipy>=1.12
+trimesh>=4.0
+streamlit>=1.38
+pytest>=8.0

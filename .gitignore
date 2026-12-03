@@ -1,0 +1,14 @@
+# Runtime & secrets — never commit
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+.env
+secrets/
+*.key
+.venv/
+venv/
+artifacts/runtime_tmp/
+logs/*.tmp
