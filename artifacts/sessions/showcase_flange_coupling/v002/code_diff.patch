@@ -1,0 +1,35 @@
+--- v001/model_script.py
++++ v002/model_script.py
+@@ -1,7 +1,7 @@
+ """Parametric Rigid Flange Coupling — CadQuery 2.x B-Rep Modeling Script.
+ 
+-Version: reference_template
+-Note: Generated from unified FlangeCouplingParams
++Version: v002
++Note: 解析自然语言需求（parameter_update）：提取关键参数 bore_diameter_mm, flange_outer_diameter_mm, bolt_hole_count
+ WARNING: Demonstration parametric CAD model only. Requires mechanical strength,
+ tolerance fit, and load verification before any manufacturing use.
+ """
+@@ -19,13 +19,13 @@
+  'unit_system': 'mm',
+  'material_name': '45# 碳素结构钢 (演示参考)',
+  'material_density_g_cm3': 7.85,
+- 'bore_diameter_mm': 20.0,
+- 'flange_outer_diameter_mm': 80.0,
++ 'bore_diameter_mm': 25.0,
++ 'flange_outer_diameter_mm': 100.0,
+  'flange_thickness_mm': 12.0,
+  'hub_outer_diameter_mm': 38.0,
+  'hub_length_mm': 22.0,
+- 'bolt_hole_count': 4,
+- 'bolt_circle_diameter_mm': 58.0,
++ 'bolt_hole_count': 6,
++ 'bolt_circle_diameter_mm': 60.5,
+  'bolt_spec': {'fastener_standard': 'M6',
+                'hole_type': 'clearance_medium',
+                'nominal_thread_diameter_mm': 6.0,
+@@ -144,4 +144,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    main()+    main()

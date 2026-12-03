@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "precheck_passed": true,
+  "geometry_passed": true,
+  "checks": [
+    {
+      "gate_id": "G01_PARAM_RANGE",
+      "name_zh": "参数取值范围检查",
+      "status": "PASS",
+      "measured": "d=25.0, D=100.0, Tf=12.0, N=6",
+      "expected": "d>3, D>d, Tf>=3, 2<=N<=24",
+      "message": "核心主尺寸处于合理正值区间"
+    },
+    {
+      "gate_id": "G02_UNIT_AND_FASTENER_SPEC",
+      "name_zh": "单位一致性与螺纹/底孔/间隙孔区分检查",
+      "status": "PASS",
+      "measured": "unit=mm; M6 (clearance_medium): 公称=6.0mm, 底孔=5.0mm, 间隙孔=6.6mm -> 建模孔径=6.6mm",
+      "expected": "统一 mm 单位；严格区分公称直径、攻丝底孔与装配间隙通孔",
+      "message": "M6 (clearance_medium): 公称=6.0mm, 底孔=5.0mm, 间隙孔=6.6mm -> 建模孔径=6.6mm"
+    },
+    {
+      "gate_id": "G03_DIMENSIONAL_FEASIBILITY",
+      "name_zh": "非法尺寸与倒角/圆角边界检查",
+      "status": "PASS",
+      "measured": "C_out=1.2, C_hub=1.2, C_bore=1.2, R_neck=1.5",
+      "expected": "d < Dh < D 且倒角/圆角不超出相邻特征边界",
+      "message": "阶梯主尺寸与边特征参数合法"
+    },
+    {
+      "gate_id": "G04_WALL_AND_CLEARANCE",
+      "name_zh": "最小壁厚与孔系防干涉间距检查",
+      "status": "PASS",
+      "measured": "轮毂壁厚=6.50mm, 孔-轮毂净距=6.45mm, 孔-外缘边距=15.25mm, 孔间弦净距=23.65mm",
+      "expected": "壁厚>=4.0mm, 内净距>=2.0mm, 外边距>=2.5mm, 孔间>=3.0mm",
+      "message": "壁厚与孔系安全间距全部达标"
+    },
+    {
+      "gate_id": "G05_BREP_VALIDITY",
+      "name_zh": "B-Rep 拓扑有效性与单一实体检查",
+      "status": "PASS",
+      "measured": "isValid=True, solids=1, faces=17",
+      "expected": "isValid=True, solids=1",
+      "message": "OpenCASCADE 实体拓扑闭合有效且无分离碎片"
+    },
+    {
+      "gate_id": "G06_VOLUME_AND_MASS",
+      "name_zh": "实体体积非零及解析值交叉检查",
+      "status": "PASS",
+      "measured": "B-Rep=105104.3 mm³, 解析估算=103382.6 mm³ (偏差 1.67%), 估算质量=825.1 g",
+      "expected": "体积>0 且与解析几何理论值偏差 <=8%，STL 离散体积偏差 <=5%",
+      "message": "实体体积与理论切削公式、STL 网格体积高度吻合"
+    },
+    {
+      "gate_id": "G07_BOLT_HOLES_TOPOLOGY",
+      "name_zh": "安装孔数量及极坐标分布位置检查",
+      "status": "PASS",
+      "measured": "实测圆孔数=6, 实测孔径=6.60mm, 实测分布半径=30.25mm",
+      "expected": "N=6, 孔径=6.60mm, PCD/2=30.25mm 等角均布",
+      "message": "B-Rep 圆柱孔面数量、孔径、PCD 半径及均布角度精确匹配"
+    },
+    {
+      "gate_id": "G08_KEY_DIMENSIONS_BBOX",
+      "name_zh": "关键尺寸与三维包围盒检查",
+      "status": "PASS",
+      "measured": "BBox=[100.00, 100.00, 42.00] mm, 实测轴孔径=25.00 mm",
+      "expected": "BBox=[100.00, 100.00, 42.00] mm, 轴孔径=25.00 mm",
+      "message": "法兰外径、总轴向长度及中心轴孔实测值完全匹配"
+    },
+    {
+      "gate_id": "G09_EXPORT_INTEGRITY",
+      "name_zh": "STEP/STL 导出文件完整性与水密性检查",
+      "status": "PASS",
+      "measured": "STEP=62964 B, STL=631984 B (12638 tris, watertight=True)",
+      "expected": "STEP/STL 非空可重读，且 STL 三角网格严格水密闭合",
+      "message": "ISO 10303-21 STEP 与水密 STL 导出回读验证通过"
+    },
+    {
+      "gate_id": "G10_ITERATION_REGRESSION",
+      "name_zh": "参数修改几何响应与回归检查",
+      "status": "PASS",
+      "measured": "ΔVol=+5000.3 mm³, Holes: 6->6",
+      "expected": "后续修改需验证未改参数保持不变且修改参数在几何上真实生效",
+      "message": "迭代修改已在真实三维实体上准确响应，未发生静默失效"
+    }
+  ],
+  "manual_review_items": [
+    {
+      "code": "REVIEW_STRENGTH_TORQUE",
+      "category_zh": "载荷与螺栓剪切强度校核",
+      "reason_zh": "需根据实际传递额定扭矩 T、工况系数 KA 及材料许用切应力校核螺栓受剪/挤压强度与轮毂扭转强度。"
+    },
+    {
+      "code": "REVIEW_TOLERANCE_FIT",
+      "category_zh": "轴孔公差配合与表面粗糙度",
+      "reason_zh": "三维公称数模不含公差带，出工程图前需按轴系装配方式选定配合（如 H7/k6 或 H7/m6）及端面跳动公差。"
+    }
+  ],
+  "analytical_volume_estimate_mm3": 103382.581,
+  "measured_metrics": {
+    "volume_mm3": 105104.314,
+    "surface_area_mm2": 26434.597,
+    "estimated_mass_g": 825.069,
+    "bbox_mm": [
+      100.0,
+      100.0,
+      42.0
+    ],
+    "solid_count": 1,
+    "face_count": 17,
+    "edge_count": 41,
+    "detected_bolt_hole_count": 6,
+    "detected_bore_diameter_mm": 25.0,
+    "stl_watertight": true,
+    "stl_triangles": 12638,
+    "step_bytes": 62964,
+    "stl_bytes": 631984
+  },
+  "escalation_hint": null
+}

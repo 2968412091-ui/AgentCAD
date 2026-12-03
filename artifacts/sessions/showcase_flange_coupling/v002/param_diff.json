@@ -1,0 +1,26 @@
+[
+  {
+    "field_path": "bore_diameter_mm",
+    "label_zh": "轴径 d",
+    "old_value": 20.0,
+    "new_value": 25.0,
+    "delta": 5.0,
+    "unit": "mm"
+  },
+  {
+    "field_path": "flange_outer_diameter_mm",
+    "label_zh": "法兰外径 D",
+    "old_value": 80.0,
+    "new_value": 100.0,
+    "delta": 20.0,
+    "unit": "mm"
+  },
+  {
+    "field_path": "bolt_hole_count",
+    "label_zh": "螺栓孔数量 N",
+    "old_value": 4,
+    "new_value": 6,
+    "delta": 2.0,
+    "unit": "个"
+  }
+]

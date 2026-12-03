@@ -178,6 +178,9 @@ def main() -> None:
         st.subheader("预算与 Token 实时计量")
         usd_guard = telemetry.get("gemini_usd_guard") or {}
         spent_usd = float(usd_guard.get("spent_usd", 0.0))
+        if spent_usd == 0.0 and isinstance(usd_guard.get("days"), dict) and usd_guard["days"]:
+            latest_day = sorted(usd_guard["days"].keys())[-1]
+            spent_usd = float((usd_guard["days"].get(latest_day) or {}).get("spent_usd", 0.0))
         limit_usd = float(usd_guard.get("daily_limit_usd", 0.5))
         c1, c2 = st.columns(2)
         c1.metric("今日 USD 消耗", f"${spent_usd:.4f}", f"上限 ${limit_usd:.2f}")

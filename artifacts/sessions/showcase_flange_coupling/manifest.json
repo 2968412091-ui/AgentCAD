@@ -1,0 +1,655 @@
+{
+  "session_id": "showcase_flange_coupling",
+  "part_type": "flange_coupling",
+  "created_at": "2026-12-03T03:23:43.076698+00:00",
+  "updated_at": "2026-12-03T03:24:14.135999+00:00",
+  "active_version_id": "v003",
+  "versions": [
+    {
+      "version_id": "v001",
+      "parent_version_id": null,
+      "created_at": "2026-12-03T03:23:54.040354+00:00",
+      "user_prompt": "设计一个轴径20mm、法兰外径80mm、4个均布螺栓安装孔的法兰联轴器。",
+      "intent_type": "initial_design",
+      "intent_summary_zh": "设计轴径20mm、法兰外径80mm、4个均布螺栓孔的法兰联轴器初始模型",
+      "code_origin": "ai_vibe_codegen",
+      "params": {
+        "part_type": "flange_coupling",
+        "part_name": "参数化凸缘法兰联轴器",
+        "unit_system": "mm",
+        "material_name": "45# 碳素结构钢 (演示参考)",
+        "material_density_g_cm3": 7.85,
+        "bore_diameter_mm": 20.0,
+        "flange_outer_diameter_mm": 80.0,
+        "flange_thickness_mm": 12.0,
+        "hub_outer_diameter_mm": 38.0,
+        "hub_length_mm": 22.0,
+        "bolt_hole_count": 4,
+        "bolt_circle_diameter_mm": 60.5,
+        "bolt_spec": {
+          "fastener_standard": "M6",
+          "hole_type": "clearance_medium",
+          "nominal_thread_diameter_mm": 6.0,
+          "tap_drill_diameter_mm": 5.0,
+          "clearance_diameter_mm": 6.6,
+          "bolt_hole_diameter_mm": 6.6
+        },
+        "outer_chamfer_mm": 0.0,
+        "hub_chamfer_mm": 0.0,
+        "bore_chamfer_mm": 0.0,
+        "neck_fillet_mm": 1.5,
+        "keyway_enabled": false,
+        "keyway_width_mm": null,
+        "keyway_depth_mm": null,
+        "design_disclaimer": "本模型为参数化设计演示件，未经扭矩载荷、材料强度、公差配合及动平衡校核，不得直接投入实际生产。"
+      },
+      "param_diffs": [],
+      "engineering_notes": [
+        "已根据用户指令成功设置轴孔直径为 20mm，法兰外径为 80mm，螺栓孔数量为 4 个。",
+        "采用默认的中等级别螺栓通孔配合（GB/T 5277）。",
+        "AI 生成的 CadQuery 建模代码通过 AST 安全审计与全部 10 项 B-Rep 几何门禁"
+      ],
+      "script_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v001\\model_script.py",
+      "code_diff_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v001\\code_diff.patch",
+      "step_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v001\\flange_coupling_v001.step",
+      "stl_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v001\\flange_coupling_v001.stl",
+      "validation_report_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v001\\validation_report.json",
+      "validation": {
+        "passed": true,
+        "precheck_passed": true,
+        "geometry_passed": true,
+        "checks": [
+          {
+            "gate_id": "G01_PARAM_RANGE",
+            "name_zh": "参数取值范围检查",
+            "status": "PASS",
+            "measured": "d=20.0, D=80.0, Tf=12.0, N=4",
+            "expected": "d>3, D>d, Tf>=3, 2<=N<=24",
+            "message": "核心主尺寸处于合理正值区间"
+          },
+          {
+            "gate_id": "G02_UNIT_AND_FASTENER_SPEC",
+            "name_zh": "单位一致性与螺纹/底孔/间隙孔区分检查",
+            "status": "PASS",
+            "measured": "unit=mm; M6 (clearance_medium): 公称=6.0mm, 底孔=5.0mm, 间隙孔=6.6mm -> 建模孔径=6.6mm",
+            "expected": "统一 mm 单位；严格区分公称直径、攻丝底孔与装配间隙通孔",
+            "message": "M6 (clearance_medium): 公称=6.0mm, 底孔=5.0mm, 间隙孔=6.6mm -> 建模孔径=6.6mm"
+          },
+          {
+            "gate_id": "G03_DIMENSIONAL_FEASIBILITY",
+            "name_zh": "非法尺寸与倒角/圆角边界检查",
+            "status": "PASS",
+            "measured": "C_out=0.0, C_hub=0.0, C_bore=0.0, R_neck=1.5",
+            "expected": "d < Dh < D 且倒角/圆角不超出相邻特征边界",
+            "message": "阶梯主尺寸与边特征参数合法"
+          },
+          {
+            "gate_id": "G04_WALL_AND_CLEARANCE",
+            "name_zh": "最小壁厚与孔系防干涉间距检查",
+            "status": "PASS",
+            "measured": "轮毂壁厚=9.00mm, 孔-轮毂净距=6.45mm, 孔-外缘边距=6.45mm, 孔间弦净距=36.18mm",
+            "expected": "壁厚>=4.0mm, 内净距>=2.0mm, 外边距>=2.5mm, 孔间>=3.0mm",
+            "message": "壁厚与孔系安全间距全部达标"
+          },
+          {
+            "gate_id": "G05_BREP_VALIDITY",
+            "name_zh": "B-Rep 拓扑有效性与单一实体检查",
+            "status": "PASS",
+            "measured": "isValid=True, solids=1, faces=11",
+            "expected": "isValid=True, solids=1",
+            "message": "OpenCASCADE 实体拓扑闭合有效且无分离碎片"
+          },
+          {
+            "gate_id": "G06_VOLUME_AND_MASS",
+            "name_zh": "实体体积非零及解析值交叉检查",
+            "status": "PASS",
+            "measured": "B-Rep=73004.2 mm³, 解析估算=73005.7 mm³ (偏差 0.00%), 估算质量=573.1 g",
+            "expected": "体积>0 且与解析几何理论值偏差 <=8%，STL 离散体积偏差 <=5%",
+            "message": "实体体积与理论切削公式、STL 网格体积高度吻合"
+          },
+          {
+            "gate_id": "G07_BOLT_HOLES_TOPOLOGY",
+            "name_zh": "安装孔数量及极坐标分布位置检查",
+            "status": "PASS",
+            "measured": "实测圆孔数=4, 实测孔径=6.60mm, 实测分布半径=30.25mm",
+            "expected": "N=4, 孔径=6.60mm, PCD/2=30.25mm 等角均布",
+            "message": "B-Rep 圆柱孔面数量、孔径、PCD 半径及均布角度精确匹配"
+          },
+          {
+            "gate_id": "G08_KEY_DIMENSIONS_BBOX",
+            "name_zh": "关键尺寸与三维包围盒检查",
+            "status": "PASS",
+            "measured": "BBox=[80.00, 80.00, 34.00] mm, 实测轴孔径=20.00 mm",
+            "expected": "BBox=[80.00, 80.00, 34.00] mm, 轴孔径=20.00 mm",
+            "message": "法兰外径、总轴向长度及中心轴孔实测值完全匹配"
+          },
+          {
+            "gate_id": "G09_EXPORT_INTEGRITY",
+            "name_zh": "STEP/STL 导出文件完整性与水密性检查",
+            "status": "PASS",
+            "measured": "STEP=36696 B, STL=580484 B (11608 tris, watertight=True)",
+            "expected": "STEP/STL 非空可重读，且 STL 三角网格严格水密闭合",
+            "message": "ISO 10303-21 STEP 与水密 STL 导出回读验证通过"
+          },
+          {
+            "gate_id": "G10_ITERATION_REGRESSION",
+            "name_zh": "参数修改几何响应与回归检查",
+            "status": "PASS",
+            "measured": "baseline (v1)",
+            "expected": "后续修改需验证未改参数保持不变且修改参数在几何上真实生效",
+            "message": "初始基准版本，已记录回归基线指标"
+          }
+        ],
+        "manual_review_items": [
+          {
+            "code": "REVIEW_STRENGTH_TORQUE",
+            "category_zh": "载荷与螺栓剪切强度校核",
+            "reason_zh": "需根据实际传递额定扭矩 T、工况系数 KA 及材料许用切应力校核螺栓受剪/挤压强度与轮毂扭转强度。"
+          },
+          {
+            "code": "REVIEW_TOLERANCE_FIT",
+            "category_zh": "轴孔公差配合与表面粗糙度",
+            "reason_zh": "三维公称数模不含公差带，出工程图前需按轴系装配方式选定配合（如 H7/k6 或 H7/m6）及端面跳动公差。"
+          }
+        ],
+        "analytical_volume_estimate_mm3": 73005.688,
+        "measured_metrics": {
+          "volume_mm3": 73004.179,
+          "surface_area_mm2": 17849.065,
+          "estimated_mass_g": 573.083,
+          "bbox_mm": [
+            80.0,
+            80.0,
+            34.0
+          ],
+          "solid_count": 1,
+          "face_count": 11,
+          "edge_count": 23,
+          "detected_bolt_hole_count": 4,
+          "detected_bore_diameter_mm": 20.0,
+          "stl_watertight": true,
+          "stl_triangles": 11608,
+          "step_bytes": 36696,
+          "stl_bytes": 580484
+        },
+        "escalation_hint": null
+      },
+      "agent_tasks": [
+        {
+          "task_id": "t_1796268223079_b07535a6",
+          "task_type": "cad.vibe_turn",
+          "complexity_level": "L2",
+          "status": "DONE",
+          "worker_id": "gemini_flash",
+          "model": "gemini-3.5-flash-lite",
+          "execution_mode": "hunter_llm",
+          "prompt_tokens": 2967,
+          "completion_tokens": 2104,
+          "cached_tokens": 0,
+          "cost_cny": 0.044896,
+          "cost_usd_equiv": 0.00615,
+          "latency_ms": 8286,
+          "fallback_reason": null
+        }
+      ],
+      "sandbox_elapsed_ms": 2590
+    },
+    {
+      "version_id": "v002",
+      "parent_version_id": "v001",
+      "created_at": "2026-12-03T03:24:02.979290+00:00",
+      "user_prompt": "将轴径增加至25mm，法兰外径增加至100mm，螺栓孔数量增加至6个。",
+      "intent_type": "parameter_update",
+      "intent_summary_zh": "解析自然语言需求（parameter_update）：提取关键参数 bore_diameter_mm, flange_outer_diameter_mm, bolt_hole_count",
+      "code_origin": "parametric_template",
+      "params": {
+        "part_type": "flange_coupling",
+        "part_name": "参数化凸缘法兰联轴器",
+        "unit_system": "mm",
+        "material_name": "45# 碳素结构钢 (演示参考)",
+        "material_density_g_cm3": 7.85,
+        "bore_diameter_mm": 25.0,
+        "flange_outer_diameter_mm": 100.0,
+        "flange_thickness_mm": 12.0,
+        "hub_outer_diameter_mm": 38.0,
+        "hub_length_mm": 22.0,
+        "bolt_hole_count": 6,
+        "bolt_circle_diameter_mm": 60.5,
+        "bolt_spec": {
+          "fastener_standard": "M6",
+          "hole_type": "clearance_medium",
+          "nominal_thread_diameter_mm": 6.0,
+          "tap_drill_diameter_mm": 5.0,
+          "clearance_diameter_mm": 6.6,
+          "bolt_hole_diameter_mm": 6.6
+        },
+        "outer_chamfer_mm": 0.0,
+        "hub_chamfer_mm": 0.0,
+        "bore_chamfer_mm": 0.0,
+        "neck_fillet_mm": 1.5,
+        "keyway_enabled": false,
+        "keyway_width_mm": null,
+        "keyway_depth_mm": null,
+        "design_disclaimer": "本模型为参数化设计演示件，未经扭矩载荷、材料强度、公差配合及动平衡校核，不得直接投入实际生产。"
+      },
+      "param_diffs": [
+        {
+          "field_path": "bore_diameter_mm",
+          "label_zh": "轴径 d",
+          "old_value": 20.0,
+          "new_value": 25.0,
+          "delta": 5.0,
+          "unit": "mm"
+        },
+        {
+          "field_path": "flange_outer_diameter_mm",
+          "label_zh": "法兰外径 D",
+          "old_value": 80.0,
+          "new_value": 100.0,
+          "delta": 20.0,
+          "unit": "mm"
+        },
+        {
+          "field_path": "bolt_hole_count",
+          "label_zh": "螺栓孔数量 N",
+          "old_value": 4,
+          "new_value": 6,
+          "delta": 2.0,
+          "unit": "个"
+        }
+      ],
+      "engineering_notes": [],
+      "script_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v002\\model_script.py",
+      "code_diff_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v002\\code_diff.patch",
+      "step_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v002\\flange_coupling_v002.step",
+      "stl_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v002\\flange_coupling_v002.stl",
+      "validation_report_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v002\\validation_report.json",
+      "validation": {
+        "passed": true,
+        "precheck_passed": true,
+        "geometry_passed": true,
+        "checks": [
+          {
+            "gate_id": "G01_PARAM_RANGE",
+            "name_zh": "参数取值范围检查",
+            "status": "PASS",
+            "measured": "d=25.0, D=100.0, Tf=12.0, N=6",
+            "expected": "d>3, D>d, Tf>=3, 2<=N<=24",
+            "message": "核心主尺寸处于合理正值区间"
+          },
+          {
+            "gate_id": "G02_UNIT_AND_FASTENER_SPEC",
+            "name_zh": "单位一致性与螺纹/底孔/间隙孔区分检查",
+            "status": "PASS",
+            "measured": "unit=mm; M6 (clearance_medium): 公称=6.0mm, 底孔=5.0mm, 间隙孔=6.6mm -> 建模孔径=6.6mm",
+            "expected": "统一 mm 单位；严格区分公称直径、攻丝底孔与装配间隙通孔",
+            "message": "M6 (clearance_medium): 公称=6.0mm, 底孔=5.0mm, 间隙孔=6.6mm -> 建模孔径=6.6mm"
+          },
+          {
+            "gate_id": "G03_DIMENSIONAL_FEASIBILITY",
+            "name_zh": "非法尺寸与倒角/圆角边界检查",
+            "status": "PASS",
+            "measured": "C_out=0.0, C_hub=0.0, C_bore=0.0, R_neck=1.5",
+            "expected": "d < Dh < D 且倒角/圆角不超出相邻特征边界",
+            "message": "阶梯主尺寸与边特征参数合法"
+          },
+          {
+            "gate_id": "G04_WALL_AND_CLEARANCE",
+            "name_zh": "最小壁厚与孔系防干涉间距检查",
+            "status": "PASS",
+            "measured": "轮毂壁厚=6.50mm, 孔-轮毂净距=6.45mm, 孔-外缘边距=16.45mm, 孔间弦净距=23.65mm",
+            "expected": "壁厚>=4.0mm, 内净距>=2.0mm, 外边距>=2.5mm, 孔间>=3.0mm",
+            "message": "壁厚与孔系安全间距全部达标"
+          },
+          {
+            "gate_id": "G05_BREP_VALIDITY",
+            "name_zh": "B-Rep 拓扑有效性与单一实体检查",
+            "status": "PASS",
+            "measured": "isValid=True, solids=1, faces=13",
+            "expected": "isValid=True, solids=1",
+            "message": "OpenCASCADE 实体拓扑闭合有效且无分离碎片"
+          },
+          {
+            "gate_id": "G06_VOLUME_AND_MASS",
+            "name_zh": "实体体积非零及解析值交叉检查",
+            "status": "PASS",
+            "measured": "B-Rep=100104.0 mm³, 解析估算=100105.5 mm³ (偏差 0.00%), 估算质量=785.8 g",
+            "expected": "体积>0 且与解析几何理论值偏差 <=8%，STL 离散体积偏差 <=5%",
+            "message": "实体体积与理论切削公式、STL 网格体积高度吻合"
+          },
+          {
+            "gate_id": "G07_BOLT_HOLES_TOPOLOGY",
+            "name_zh": "安装孔数量及极坐标分布位置检查",
+            "status": "PASS",
+            "measured": "实测圆孔数=6, 实测孔径=6.60mm, 实测分布半径=30.25mm",
+            "expected": "N=6, 孔径=6.60mm, PCD/2=30.25mm 等角均布",
+            "message": "B-Rep 圆柱孔面数量、孔径、PCD 半径及均布角度精确匹配"
+          },
+          {
+            "gate_id": "G08_KEY_DIMENSIONS_BBOX",
+            "name_zh": "关键尺寸与三维包围盒检查",
+            "status": "PASS",
+            "measured": "BBox=[100.00, 100.00, 34.00] mm, 实测轴孔径=25.00 mm",
+            "expected": "BBox=[100.00, 100.00, 34.00] mm, 轴孔径=25.00 mm",
+            "message": "法兰外径、总轴向长度及中心轴孔实测值完全匹配"
+          },
+          {
+            "gate_id": "G09_EXPORT_INTEGRITY",
+            "name_zh": "STEP/STL 导出文件完整性与水密性检查",
+            "status": "PASS",
+            "measured": "STEP=46856 B, STL=631284 B (12624 tris, watertight=True)",
+            "expected": "STEP/STL 非空可重读，且 STL 三角网格严格水密闭合",
+            "message": "ISO 10303-21 STEP 与水密 STL 导出回读验证通过"
+          },
+          {
+            "gate_id": "G10_ITERATION_REGRESSION",
+            "name_zh": "参数修改几何响应与回归检查",
+            "status": "PASS",
+            "measured": "ΔVol=+27099.8 mm³, Holes: 4->6",
+            "expected": "后续修改需验证未改参数保持不变且修改参数在几何上真实生效",
+            "message": "迭代修改已在真实三维实体上准确响应，未发生静默失效"
+          }
+        ],
+        "manual_review_items": [
+          {
+            "code": "REVIEW_STRENGTH_TORQUE",
+            "category_zh": "载荷与螺栓剪切强度校核",
+            "reason_zh": "需根据实际传递额定扭矩 T、工况系数 KA 及材料许用切应力校核螺栓受剪/挤压强度与轮毂扭转强度。"
+          },
+          {
+            "code": "REVIEW_TOLERANCE_FIT",
+            "category_zh": "轴孔公差配合与表面粗糙度",
+            "reason_zh": "三维公称数模不含公差带，出工程图前需按轴系装配方式选定配合（如 H7/k6 或 H7/m6）及端面跳动公差。"
+          }
+        ],
+        "analytical_volume_estimate_mm3": 100105.507,
+        "measured_metrics": {
+          "volume_mm3": 100103.997,
+          "surface_area_mm2": 24799.336,
+          "estimated_mass_g": 785.816,
+          "bbox_mm": [
+            100.0,
+            100.0,
+            34.0
+          ],
+          "solid_count": 1,
+          "face_count": 13,
+          "edge_count": 29,
+          "detected_bolt_hole_count": 6,
+          "detected_bore_diameter_mm": 25.0,
+          "stl_watertight": true,
+          "stl_triangles": 12624,
+          "step_bytes": 46856,
+          "stl_bytes": 631284
+        },
+        "escalation_hint": null
+      },
+      "agent_tasks": [
+        {
+          "task_id": "t_1796268234042_c79212a2",
+          "task_type": "cad.vibe_turn",
+          "complexity_level": "L3",
+          "status": "PAUSED_BUDGET",
+          "worker_id": "l0_rules_fallback",
+          "model": "deterministic_nl_parser",
+          "execution_mode": "deterministic_fallback",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_tokens": 0,
+          "cost_cny": 0.04569216,
+          "cost_usd_equiv": 0.006259,
+          "latency_ms": 0,
+          "fallback_reason": "gemini_pro: TASK_BUDGET_EXCEEDED"
+        }
+      ],
+      "sandbox_elapsed_ms": 2485
+    },
+    {
+      "version_id": "v003",
+      "parent_version_id": "v002",
+      "created_at": "2026-12-03T03:24:14.134964+00:00",
+      "user_prompt": "增加轮毂长度8mm，并为法兰外缘、轮毂端面及轴孔口添加1.2mm倒角，同时启用平键槽。",
+      "intent_type": "parameter_update",
+      "intent_summary_zh": "增加轮毂长度，添加法兰外缘、轮毂端面及轴孔口倒角，并启用平键槽。",
+      "code_origin": "ai_vibe_codegen",
+      "params": {
+        "part_type": "flange_coupling",
+        "part_name": "参数化凸缘法兰联轴器",
+        "unit_system": "mm",
+        "material_name": "45# 碳素结构钢 (演示参考)",
+        "material_density_g_cm3": 7.85,
+        "bore_diameter_mm": 25.0,
+        "flange_outer_diameter_mm": 100.0,
+        "flange_thickness_mm": 12.0,
+        "hub_outer_diameter_mm": 38.0,
+        "hub_length_mm": 30.0,
+        "bolt_hole_count": 6,
+        "bolt_circle_diameter_mm": 60.5,
+        "bolt_spec": {
+          "fastener_standard": "M6",
+          "hole_type": "clearance_medium",
+          "nominal_thread_diameter_mm": 6.0,
+          "tap_drill_diameter_mm": 5.0,
+          "clearance_diameter_mm": 6.6,
+          "bolt_hole_diameter_mm": 6.6
+        },
+        "outer_chamfer_mm": 1.2,
+        "hub_chamfer_mm": 1.2,
+        "bore_chamfer_mm": 1.2,
+        "neck_fillet_mm": 1.5,
+        "keyway_enabled": true,
+        "keyway_width_mm": 8.0,
+        "keyway_depth_mm": 3.3,
+        "design_disclaimer": "本模型为参数化设计演示件，未经扭矩载荷、材料强度、公差配合及动平衡校核，不得直接投入实际生产。"
+      },
+      "param_diffs": [
+        {
+          "field_path": "hub_length_mm",
+          "label_zh": "轮毂伸出长度 Lh",
+          "old_value": 22.0,
+          "new_value": 30.0,
+          "delta": 8.0,
+          "unit": "mm"
+        },
+        {
+          "field_path": "outer_chamfer_mm",
+          "label_zh": "法兰外缘倒角",
+          "old_value": 0.0,
+          "new_value": 1.2,
+          "delta": 1.2,
+          "unit": "mm"
+        },
+        {
+          "field_path": "hub_chamfer_mm",
+          "label_zh": "轮毂端面倒角",
+          "old_value": 0.0,
+          "new_value": 1.2,
+          "delta": 1.2,
+          "unit": "mm"
+        },
+        {
+          "field_path": "bore_chamfer_mm",
+          "label_zh": "轴孔口倒角",
+          "old_value": 0.0,
+          "new_value": 1.2,
+          "delta": 1.2,
+          "unit": "mm"
+        },
+        {
+          "field_path": "keyway_enabled",
+          "label_zh": "平键槽特征",
+          "old_value": false,
+          "new_value": true,
+          "delta": null,
+          "unit": ""
+        },
+        {
+          "field_path": "keyway_width_mm",
+          "label_zh": "键槽宽度 b",
+          "old_value": null,
+          "new_value": 8.0,
+          "delta": null,
+          "unit": "mm"
+        },
+        {
+          "field_path": "keyway_depth_mm",
+          "label_zh": "轮毂键槽深度 t2",
+          "old_value": null,
+          "new_value": 3.3,
+          "delta": null,
+          "unit": "mm"
+        }
+      ],
+      "engineering_notes": [
+        "轮毂长度在原基础上增加了 8mm（由 22mm 变为 30mm）。",
+        "法兰外缘、轮毂端面及轴孔口均成功添加了 1.2mm 倒角。",
+        "启用了 GB/T 1095 标准平键槽（键宽 8.0mm，键深 3.3mm）。",
+        "AI 生成的 CadQuery 建模代码通过 AST 安全审计与全部 10 项 B-Rep 几何门禁"
+      ],
+      "script_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v003\\model_script.py",
+      "code_diff_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v003\\code_diff.patch",
+      "step_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v003\\flange_coupling_v003.step",
+      "stl_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v003\\flange_coupling_v003.stl",
+      "validation_report_path": "D:\\hunter\\agentcad\\artifacts\\sessions\\showcase_flange_coupling\\v003\\validation_report.json",
+      "validation": {
+        "passed": true,
+        "precheck_passed": true,
+        "geometry_passed": true,
+        "checks": [
+          {
+            "gate_id": "G01_PARAM_RANGE",
+            "name_zh": "参数取值范围检查",
+            "status": "PASS",
+            "measured": "d=25.0, D=100.0, Tf=12.0, N=6",
+            "expected": "d>3, D>d, Tf>=3, 2<=N<=24",
+            "message": "核心主尺寸处于合理正值区间"
+          },
+          {
+            "gate_id": "G02_UNIT_AND_FASTENER_SPEC",
+            "name_zh": "单位一致性与螺纹/底孔/间隙孔区分检查",
+            "status": "PASS",
+            "measured": "unit=mm; M6 (clearance_medium): 公称=6.0mm, 底孔=5.0mm, 间隙孔=6.6mm -> 建模孔径=6.6mm",
+            "expected": "统一 mm 单位；严格区分公称直径、攻丝底孔与装配间隙通孔",
+            "message": "M6 (clearance_medium): 公称=6.0mm, 底孔=5.0mm, 间隙孔=6.6mm -> 建模孔径=6.6mm"
+          },
+          {
+            "gate_id": "G03_DIMENSIONAL_FEASIBILITY",
+            "name_zh": "非法尺寸与倒角/圆角边界检查",
+            "status": "PASS",
+            "measured": "C_out=1.2, C_hub=1.2, C_bore=1.2, R_neck=1.5",
+            "expected": "d < Dh < D 且倒角/圆角不超出相邻特征边界",
+            "message": "阶梯主尺寸与边特征参数合法"
+          },
+          {
+            "gate_id": "G04_WALL_AND_CLEARANCE",
+            "name_zh": "最小壁厚与孔系防干涉间距检查",
+            "status": "PASS",
+            "measured": "轮毂壁厚=6.50mm, 孔-轮毂净距=6.45mm, 孔-外缘边距=15.25mm, 孔间弦净距=23.65mm",
+            "expected": "壁厚>=4.0mm, 内净距>=2.0mm, 外边距>=2.5mm, 孔间>=3.0mm",
+            "message": "壁厚与孔系安全间距全部达标"
+          },
+          {
+            "gate_id": "G05_BREP_VALIDITY",
+            "name_zh": "B-Rep 拓扑有效性与单一实体检查",
+            "status": "PASS",
+            "measured": "isValid=True, solids=1, faces=17",
+            "expected": "isValid=True, solids=1",
+            "message": "OpenCASCADE 实体拓扑闭合有效且无分离碎片"
+          },
+          {
+            "gate_id": "G06_VOLUME_AND_MASS",
+            "name_zh": "实体体积非零及解析值交叉检查",
+            "status": "PASS",
+            "measured": "B-Rep=105104.3 mm³, 解析估算=103382.6 mm³ (偏差 1.67%), 估算质量=825.1 g",
+            "expected": "体积>0 且与解析几何理论值偏差 <=8%，STL 离散体积偏差 <=5%",
+            "message": "实体体积与理论切削公式、STL 网格体积高度吻合"
+          },
+          {
+            "gate_id": "G07_BOLT_HOLES_TOPOLOGY",
+            "name_zh": "安装孔数量及极坐标分布位置检查",
+            "status": "PASS",
+            "measured": "实测圆孔数=6, 实测孔径=6.60mm, 实测分布半径=30.25mm",
+            "expected": "N=6, 孔径=6.60mm, PCD/2=30.25mm 等角均布",
+            "message": "B-Rep 圆柱孔面数量、孔径、PCD 半径及均布角度精确匹配"
+          },
+          {
+            "gate_id": "G08_KEY_DIMENSIONS_BBOX",
+            "name_zh": "关键尺寸与三维包围盒检查",
+            "status": "PASS",
+            "measured": "BBox=[100.00, 100.00, 42.00] mm, 实测轴孔径=25.00 mm",
+            "expected": "BBox=[100.00, 100.00, 42.00] mm, 轴孔径=25.00 mm",
+            "message": "法兰外径、总轴向长度及中心轴孔实测值完全匹配"
+          },
+          {
+            "gate_id": "G09_EXPORT_INTEGRITY",
+            "name_zh": "STEP/STL 导出文件完整性与水密性检查",
+            "status": "PASS",
+            "measured": "STEP=62964 B, STL=631984 B (12638 tris, watertight=True)",
+            "expected": "STEP/STL 非空可重读，且 STL 三角网格严格水密闭合",
+            "message": "ISO 10303-21 STEP 与水密 STL 导出回读验证通过"
+          },
+          {
+            "gate_id": "G10_ITERATION_REGRESSION",
+            "name_zh": "参数修改几何响应与回归检查",
+            "status": "PASS",
+            "measured": "ΔVol=+5000.3 mm³, Holes: 6->6",
+            "expected": "后续修改需验证未改参数保持不变且修改参数在几何上真实生效",
+            "message": "迭代修改已在真实三维实体上准确响应，未发生静默失效"
+          }
+        ],
+        "manual_review_items": [
+          {
+            "code": "REVIEW_STRENGTH_TORQUE",
+            "category_zh": "载荷与螺栓剪切强度校核",
+            "reason_zh": "需根据实际传递额定扭矩 T、工况系数 KA 及材料许用切应力校核螺栓受剪/挤压强度与轮毂扭转强度。"
+          },
+          {
+            "code": "REVIEW_TOLERANCE_FIT",
+            "category_zh": "轴孔公差配合与表面粗糙度",
+            "reason_zh": "三维公称数模不含公差带，出工程图前需按轴系装配方式选定配合（如 H7/k6 或 H7/m6）及端面跳动公差。"
+          }
+        ],
+        "analytical_volume_estimate_mm3": 103382.581,
+        "measured_metrics": {
+          "volume_mm3": 105104.314,
+          "surface_area_mm2": 26434.597,
+          "estimated_mass_g": 825.069,
+          "bbox_mm": [
+            100.0,
+            100.0,
+            42.0
+          ],
+          "solid_count": 1,
+          "face_count": 17,
+          "edge_count": 41,
+          "detected_bolt_hole_count": 6,
+          "detected_bore_diameter_mm": 25.0,
+          "stl_watertight": true,
+          "stl_triangles": 12638,
+          "step_bytes": 62964,
+          "stl_bytes": 631984
+        },
+        "escalation_hint": null
+      },
+      "agent_tasks": [
+        {
+          "task_id": "t_1796268242981_922b9c9b",
+          "task_type": "cad.vibe_turn",
+          "complexity_level": "L2",
+          "status": "DONE",
+          "worker_id": "gemini_flash",
+          "model": "gemini-3.5-flash-lite",
+          "execution_mode": "hunter_llm",
+          "prompt_tokens": 3423,
+          "completion_tokens": 3112,
+          "cached_tokens": 0,
+          "cost_cny": 0.06429,
+          "cost_usd_equiv": 0.008807,
+          "latency_ms": 8658,
+          "fallback_reason": null
+        }
+      ],
+      "sandbox_elapsed_ms": 2369
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "part_type": "flange_coupling",
+  "part_name": "参数化凸缘法兰联轴器",
+  "unit_system": "mm",
+  "material_name": "45# 碳素结构钢 (演示参考)",
+  "material_density_g_cm3": 7.85,
+  "bore_diameter_mm": 25.0,
+  "flange_outer_diameter_mm": 100.0,
+  "flange_thickness_mm": 12.0,
+  "hub_outer_diameter_mm": 38.0,
+  "hub_length_mm": 22.0,
+  "bolt_hole_count": 6,
+  "bolt_circle_diameter_mm": 60.5,
+  "bolt_spec": {
+    "fastener_standard": "M6",
+    "hole_type": "clearance_medium",
+    "nominal_thread_diameter_mm": 6.0,
+    "tap_drill_diameter_mm": 5.0,
+    "clearance_diameter_mm": 6.6,
+    "bolt_hole_diameter_mm": 6.6
+  },
+  "outer_chamfer_mm": 0.0,
+  "hub_chamfer_mm": 0.0,
+  "bore_chamfer_mm": 0.0,
+  "neck_fillet_mm": 1.5,
+  "keyway_enabled": false,
+  "keyway_width_mm": null,
+  "keyway_depth_mm": null,
+  "design_disclaimer": "本模型为参数化设计演示件，未经扭矩载荷、材料强度、公差配合及动平衡校核，不得直接投入实际生产。"
+}

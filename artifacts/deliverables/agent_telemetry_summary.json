@@ -1,0 +1,133 @@
+{
+  "task_count": 4,
+  "tasks": [
+    {
+      "task_id": "t_1796268254137_4c8a5aef",
+      "task_type": "cad.diagnose_repair",
+      "level": "L3",
+      "status": "FAILED",
+      "worker": "gemini_pro",
+      "title": "L3 CAD Repair: G04_WALL_AND_CLEARANCE: 螺栓孔内缘距轮毂根部圆角净距 -2.80mm <",
+      "updated_at": "2026-12-03T03:24:14.139265+00:00"
+    },
+    {
+      "task_id": "t_1796268223079_b07535a6",
+      "task_type": "cad.vibe_turn",
+      "level": "L2",
+      "status": "DONE",
+      "worker": "gemini_flash",
+      "title": "CAD Vibe Turn: 设计一个轴径20mm、法兰外径80mm、4个均布螺栓安装孔的法兰联轴器。",
+      "updated_at": "2026-12-03T03:23:43.081966+00:00"
+    },
+    {
+      "task_id": "t_1796268234042_c79212a2",
+      "task_type": "cad.vibe_turn",
+      "level": "L3",
+      "status": "PAUSED_BUDGET",
+      "worker": null,
+      "title": "CAD Vibe Turn: 将轴径增加至25mm，法兰外径增加至100mm，螺栓孔数量增加至6个。",
+      "updated_at": "2026-12-03T03:23:54.044593+00:00"
+    },
+    {
+      "task_id": "t_1796268242981_922b9c9b",
+      "task_type": "cad.vibe_turn",
+      "level": "L2",
+      "status": "DONE",
+      "worker": "gemini_flash",
+      "title": "CAD Vibe Turn: 增加轮毂长度8mm，并为法兰外缘、轮毂端面及轴孔口添加1.2mm倒角，同时启用平键槽。",
+      "updated_at": "2026-12-03T03:24:02.984559+00:00"
+    }
+  ],
+  "llm_calls": [
+    {
+      "task_id": "t_1796268242981_922b9c9b",
+      "worker_id": "gemini_flash",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 3423,
+      "completion_tokens": 3112,
+      "cached_tokens": 0,
+      "cost_cny": 0.06429037,
+      "latency_ms": 8658,
+      "ts": "2026-12-03T03:24:11.644111+00:00"
+    },
+    {
+      "task_id": "t_1796268234042_c79212a2",
+      "worker_id": "gemini_flash",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 3389,
+      "completion_tokens": 2097,
+      "cached_tokens": 0,
+      "cost_cny": 0.04569216,
+      "latency_ms": 6333,
+      "ts": "2026-12-03T03:24:00.379906+00:00"
+    },
+    {
+      "task_id": "t_1796268223079_b07535a6",
+      "worker_id": "gemini_flash",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 2967,
+      "completion_tokens": 2104,
+      "cached_tokens": 0,
+      "cost_cny": 0.04489573,
+      "latency_ms": 8286,
+      "ts": "2026-12-03T03:23:51.373052+00:00"
+    }
+  ],
+  "total_prompt_tokens": 9779,
+  "total_completion_tokens": 7313,
+  "total_cost_cny": 0.154878,
+  "hunter_budget": {
+    "date": "2026-12-03",
+    "currency": "CNY",
+    "daily_spent": 0.154878,
+    "daily_limit": 2.0,
+    "monthly_spent": 0.154878,
+    "monthly_limit": 30.0,
+    "per_worker_daily_spent": {
+      "gemini_flash": 0.15487826
+    },
+    "warn": false
+  },
+  "gemini_usd_guard": {
+    "days": {
+      "2026-12-03": {
+        "spent_usd": 0.0212162,
+        "calls": [
+          {
+            "ts": "2026-12-03T11:23:51",
+            "endpoint": "models.generate_content",
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 2967,
+            "cached_tokens": 0,
+            "output_tokens": 2104,
+            "thoughts_tokens": 0,
+            "cost_usd": 0.0061501,
+            "day_total_usd": 0.0061501
+          },
+          {
+            "ts": "2026-12-03T11:24:00",
+            "endpoint": "models.generate_content",
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3389,
+            "cached_tokens": 0,
+            "output_tokens": 2097,
+            "thoughts_tokens": 0,
+            "cost_usd": 0.0062592,
+            "day_total_usd": 0.0124093
+          },
+          {
+            "ts": "2026-12-03T11:24:11",
+            "endpoint": "models.generate_content",
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3423,
+            "cached_tokens": 0,
+            "output_tokens": 3112,
+            "thoughts_tokens": 0,
+            "cost_usd": 0.0088069,
+            "day_total_usd": 0.0212162
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "field_path": "hub_length_mm",
+    "label_zh": "轮毂伸出长度 Lh",
+    "old_value": 22.0,
+    "new_value": 30.0,
+    "delta": 8.0,
+    "unit": "mm"
+  },
+  {
+    "field_path": "outer_chamfer_mm",
+    "label_zh": "法兰外缘倒角",
+    "old_value": 0.0,
+    "new_value": 1.2,
+    "delta": 1.2,
+    "unit": "mm"
+  },
+  {
+    "field_path": "hub_chamfer_mm",
+    "label_zh": "轮毂端面倒角",
+    "old_value": 0.0,
+    "new_value": 1.2,
+    "delta": 1.2,
+    "unit": "mm"
+  },
+  {
+    "field_path": "bore_chamfer_mm",
+    "label_zh": "轴孔口倒角",
+    "old_value": 0.0,
+    "new_value": 1.2,
+    "delta": 1.2,
+    "unit": "mm"
+  },
+  {
+    "field_path": "keyway_enabled",
+    "label_zh": "平键槽特征",
+    "old_value": false,
+    "new_value": true,
+    "delta": null,
+    "unit": ""
+  },
+  {
+    "field_path": "keyway_width_mm",
+    "label_zh": "键槽宽度 b",
+    "old_value": null,
+    "new_value": 8.0,
+    "delta": null,
+    "unit": "mm"
+  },
+  {
+    "field_path": "keyway_depth_mm",
+    "label_zh": "轮毂键槽深度 t2",
+    "old_value": null,
+    "new_value": 3.3,
+    "delta": null,
+    "unit": "mm"
+  }
+]

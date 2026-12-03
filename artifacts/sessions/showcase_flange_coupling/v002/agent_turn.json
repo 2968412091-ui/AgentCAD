@@ -1,0 +1,34 @@
+{
+  "version_id": "v002",
+  "user_prompt": "将轴径增加至25mm，法兰外径增加至100mm，螺栓孔数量增加至6个。",
+  "vibe_output": {
+    "intent_type": "parameter_update",
+    "intent_summary_zh": "解析自然语言需求（parameter_update）：提取关键参数 bore_diameter_mm, flange_outer_diameter_mm, bolt_hole_count",
+    "parameter_patch": {
+      "bore_diameter_mm": 25.0,
+      "flange_outer_diameter_mm": 100.0,
+      "bolt_hole_count": 6
+    },
+    "relative_adjustments_mm": {},
+    "cadquery_code": null,
+    "engineering_notes": []
+  },
+  "agent_tasks": [
+    {
+      "task_id": "t_1796268234042_c79212a2",
+      "task_type": "cad.vibe_turn",
+      "complexity_level": "L3",
+      "status": "PAUSED_BUDGET",
+      "worker_id": "l0_rules_fallback",
+      "model": "deterministic_nl_parser",
+      "execution_mode": "deterministic_fallback",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cached_tokens": 0,
+      "cost_cny": 0.04569216,
+      "cost_usd_equiv": 0.006259,
+      "latency_ms": 0,
+      "fallback_reason": "gemini_pro: TASK_BUDGET_EXCEEDED"
+    }
+  ]
+}

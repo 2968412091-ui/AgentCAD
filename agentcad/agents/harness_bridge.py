@@ -15,7 +15,7 @@ from hunter.adapters.gemini_api import GeminiAPIAdapter, load_budget_guard_modul
 from hunter.adapters.openai_compat import OpenAICompatAdapter
 from hunter.core.budget import BudgetLedger
 from hunter.core.cache import AnalysisCache
-from hunter.core.config import HunterConfig, RoutingRule, load_all_configs
+from hunter.core.config import HunterConfig, TaskTypeRule, load_all_configs
 from hunter.core.db import Database
 from hunter.core.dispatcher import Dispatcher
 from hunter.core.models import ArtifactRef, ComplexityLevel, Task, TaskStatus
@@ -139,7 +139,7 @@ class AgentCADHarnessBridge:
         cfg = copy.deepcopy(base_cfg)
         tunnel_up = _is_local_port_open("127.0.0.1", 18280)
 
-        cfg.routing.task_types["cad.vibe_turn"] = RoutingRule(
+        cfg.routing.task_types["cad.vibe_turn"] = TaskTypeRule(
             level=ComplexityLevel.L1 if tunnel_up else ComplexityLevel.L2,
             output_schema="CADVibeTurn.v1",
             token_budget=4000,
@@ -147,7 +147,7 @@ class AgentCADHarnessBridge:
             timeout_s=90,
             escalate_to=ComplexityLevel.L3,
         )
-        cfg.routing.task_types["cad.diagnose_repair"] = RoutingRule(
+        cfg.routing.task_types["cad.diagnose_repair"] = TaskTypeRule(
             level=ComplexityLevel.L3,
             output_schema="CADDiagnosisRepair.v1",
             token_budget=12000,
@@ -410,7 +410,9 @@ class AgentCADHarnessBridge:
         if not auto_execute:
             from hunter.adapters.manual import ManualAdapter
 
-            ManualAdapter().export_bundle(self.sm.get_task(created.task_id) or created, self.work_root, payload)
+            ManualAdapter().export_task_bundle(
+                self.sm.get_task(created.task_id) or created, self.work_root
+            )
             return None, AgentTurnTelemetry(
                 task_id=created.task_id,
                 task_type="cad.diagnose_repair",
@@ -473,7 +475,7 @@ class AgentCADHarnessBridge:
                 """
             ).fetchall()
         ]
-        budget_cny = self.ledger.status_summary()
+        budget_cny = self.ledger.summary()
         guard_status: dict[str, Any] = {}
         try:
             g_mod = load_budget_guard_module()

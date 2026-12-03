@@ -1,0 +1,37 @@
+{
+  "version_id": "v001",
+  "user_prompt": "设计一个轴径20mm、法兰外径80mm、4个均布螺栓安装孔的法兰联轴器。",
+  "vibe_output": {
+    "intent_type": "initial_design",
+    "intent_summary_zh": "设计轴径20mm、法兰外径80mm、4个均布螺栓孔的法兰联轴器初始模型",
+    "parameter_patch": {
+      "bore_diameter_mm": 20.0,
+      "flange_outer_diameter_mm": 80.0,
+      "bolt_hole_count": 4
+    },
+    "relative_adjustments_mm": {},
+    "cadquery_code": "\"\"\"Parametric Rigid Flange Coupling — CadQuery 2.x B-Rep Modeling Script.\n\nVersion: reference_template\nNote: Generated from unified FlangeCouplingParams\nWARNING: Demonstration parametric CAD model only. Requires mechanical strength,\ntolerance fit, and load verification before any manufacturing use.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport math\nfrom pathlib import Path\nimport cadquery as cq\n\nDEFAULT_PARAMS = {'part_type': 'flange_coupling',\n 'part_name': '参数化凸缘法兰联轴器',\n 'unit_system': 'mm',\n 'material_name': '45# 碳素结构钢 (演示参考)',\n 'material_density_g_cm3': 7.85,\n 'bore_diameter_mm': 20.0,\n 'flange_outer_diameter_mm': 80.0,\n 'flange_thickness_mm': 12.0,\n 'hub_outer_diameter_mm': 38.0,\n 'hub_length_mm': 22.0,\n 'bolt_hole_count': 4,\n 'bolt_circle_diameter_mm': 58.0,\n 'bolt_spec': {'fastener_standard': 'M6',\n               'hole_type': 'clearance_medium',\n               'nominal_thread_diameter_mm': 6.0,\n               'tap_drill_diameter_mm': 5.0,\n               'clearance_diameter_mm': 6.6,\n               'bolt_hole_diameter_mm': 6.6},\n 'outer_chamfer_mm': 0.0,\n 'hub_chamfer_mm': 0.0,\n 'bore_chamfer_mm': 0.0,\n 'neck_fillet_mm': 1.5,\n 'keyway_enabled': False,\n 'keyway_width_mm': None,\n 'keyway_depth_mm': None,\n 'design_disclaimer': '本模型为参数化设计演示件，未经扭矩载荷、材料强度、公差配合及动平衡校核，不得直接投入实际生产。'}\n\n\ndef _find_coaxial_circle_edges(\n    solid: cq.Solid, target_radius: float, target_z_list: list[float], tol: float = 0.05\n) -> list[cq.Edge]:\n    \"\"\"Select coaxial circular B-Rep edges matching radius and axial Z plane.\"\"\"\n    matched: list[cq.Edge] = []\n    for edge in solid.Edges():\n        if edge.geomType() == \"CIRCLE\":\n            c = edge.Center()\n            if abs(edge.radius() - target_radius) <= tol and math.hypot(c.x, c.y) <= tol:\n                if any(abs(c.z - z_val) <= tol for z_val in target_z_list):\n                    matched.append(edge)\n    return matched\n\n\ndef build_model(params: dict) -> cq.Workplane:\n    \"\"\"Construct parametric flange coupling following machining process order.\"\"\"\n    r_flange = float(params[\"flange_outer_diameter_mm\"]) / 2.0\n    t_flange = float(params[\"flange_thickness_mm\"])\n    r_hub = float(params[\"hub_outer_diameter_mm\"]) / 2.0\n    l_hub = float(params[\"hub_length_mm\"])\n    r_bore = float(params[\"bore_diameter_mm\"]) / 2.0\n    n_bolts = int(params[\"bolt_hole_count\"])\n    r_pcd = float(params[\"bolt_circle_diameter_mm\"]) / 2.0\n    bolt_spec = params[\"bolt_spec\"]\n    r_bolt = float(bolt_spec[\"bolt_hole_diameter_mm\"]) / 2.0\n    c_outer = float(params.get(\"outer_chamfer_mm\", 0.0))\n    c_hub = float(params.get(\"hub_chamfer_mm\", 0.0))\n    c_bore = float(params.get(\"bore_chamfer_mm\", 0.0))\n    r_neck = float(params.get(\"neck_fillet_mm\", 0.0))\n    total_h = t_flange + l_hub\n\n    # Step 1: Turn primary flange disk [Z: 0 -> t_flange]\n    part = cq.Workplane(\"XY\").circle(r_flange).extrude(t_flange)\n\n    # Step 2: Turn coaxial hub boss [Z: t_flange -> t_flange + l_hub]\n    if l_hub > 0.0:\n        hub = (\n            cq.Workplane(\"XY\")\n            .workplane(offset=t_flange)\n            .circle(r_hub)\n            .extrude(l_hub)\n        )\n        part = part.union(hub)\n\n    # Step 3: Machine hub-to-flange root stress-relief fillet\n    if r_neck > 0.0 and l_hub > 0.0:\n        solid = part.val()\n        neck_edges = _find_coaxial_circle_edges(solid, r_hub, [t_flange])\n        if neck_edges:\n            part = cq.Workplane(obj=solid.fillet(r_neck, neck_edges))\n\n    # Step 5: Bore coaxial shaft through-hole\n    bore_cutter = (\n        cq.Workplane(\"XY\")\n        .workplane(offset=-1.0)\n        .circle(r_bore)\n        .extrude(total_h + 2.0)\n    )\n    part = part.cut(bore_cutter)\n\n    # Step 7: Drill polar bolt circle holes through flange\n    for idx in range(n_bolts):\n        angle_rad = 2.0 * math.pi * idx / n_bolts\n        hx = r_pcd * math.cos(angle_rad)\n        hy = r_pcd * math.sin(angle_rad)\n        hole_cutter = (\n            cq.Workplane(\"XY\")\n            .workplane(offset=-1.0)\n            .center(hx, hy)\n            .circle(r_bolt)\n            .extrude(t_flange + 2.0)\n        )\n        part = part.cut(hole_cutter)\n\n    return part\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description='Execute parametric flange coupling build')\n    parser.add_argument('--params', type=Path, default=None, help='Path to JSON parameters')\n    parser.add_argument('--out-step', type=Path, required=True, help='Output STEP file path')\n    parser.add_argument('--out-stl', type=Path, required=True, help='Output STL file path')\n    args = parser.parse_args()\n\n    params = DEFAULT_PARAMS\n    if args.params is not None:\n        params = json.loads(args.params.read_text(encoding='utf-8'))\n\n    model = build_model(params)\n    args.out_step.parent.mkdir(parents=True, exist_ok=True)\n    args.out_stl.parent.mkdir(parents=True, exist_ok=True)\n    cq.exporters.export(model, str(args.out_step), exportType='STEP')\n    cq.exporters.export(\n        model,\n        str(args.out_stl),\n        exportType='STL',\n        tolerance=0.05,\n        angularTolerance=0.1,\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "engineering_notes": [
+      "已根据用户指令成功设置轴孔直径为 20mm，法兰外径为 80mm，螺栓孔数量为 4 个。",
+      "采用默认的中等级别螺栓通孔配合（GB/T 5277）。"
+    ]
+  },
+  "agent_tasks": [
+    {
+      "task_id": "t_1796268223079_b07535a6",
+      "task_type": "cad.vibe_turn",
+      "complexity_level": "L2",
+      "status": "DONE",
+      "worker_id": "gemini_flash",
+      "model": "gemini-3.5-flash-lite",
+      "execution_mode": "hunter_llm",
+      "prompt_tokens": 2967,
+      "completion_tokens": 2104,
+      "cached_tokens": 0,
+      "cost_cny": 0.044896,
+      "cost_usd_equiv": 0.00615,
+      "latency_ms": 8286,
+      "fallback_reason": null
+    }
+  ]
+}
