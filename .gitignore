@@ -14,4 +14,5 @@ venv/
 artifacts/runtime_tmp/
 artifacts/harness_runtime/
 release_bundles/
+eliteai_submission/
 logs/*.tmp
