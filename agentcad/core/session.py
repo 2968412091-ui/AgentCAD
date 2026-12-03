@@ -98,14 +98,32 @@ class DesignSessionManager:
         *,
         session_dir: Path | str,
         bridge: AgentCADHarnessBridge | None = None,
-        hunter_root: Path | str = Path("d:/hunter"),
+        hunter_root: Path | str | None = None,
     ) -> None:
         self.session_dir = Path(session_dir).resolve()
+        self.project_root = Path(__file__).resolve().parent.parent.parent
         self.session_dir.mkdir(parents=True, exist_ok=True)
         self.manifest_path = self.session_dir / "manifest.json"
         self._owns_bridge = bridge is None
         self.bridge = bridge or AgentCADHarnessBridge(hunter_root=hunter_root)
         self.manifest = self._load_or_init_manifest()
+
+    def resolve_artifact_path(self, version_id: str, raw_path: str) -> Path:
+        """Resolve a stored artifact path portably across different git clone directories."""
+        cand = Path(raw_path)
+        if cand.is_absolute() and cand.exists():
+            return cand
+        rel_cand = self.project_root / cand
+        if rel_cand.exists():
+            return rel_cand
+        fallback = self.session_dir / version_id / cand.name
+        return fallback
+
+    def _to_portable_path_str(self, target: Path) -> str:
+        try:
+            return target.resolve().relative_to(self.project_root).as_posix()
+        except ValueError:
+            return target.as_posix()
 
     def close(self) -> None:
         if self._owns_bridge:
@@ -177,9 +195,14 @@ class DesignSessionManager:
         ver_dir.mkdir(parents=True, exist_ok=True)
 
         prev_params = prev_ver.params if prev_ver is not None else None
+        prev_script_resolved = (
+            self.resolve_artifact_path(prev_ver.version_id, prev_ver.script_path)
+            if prev_ver is not None
+            else None
+        )
         prev_code = (
-            Path(prev_ver.script_path).read_text(encoding="utf-8")
-            if prev_ver is not None and Path(prev_ver.script_path).exists()
+            prev_script_resolved.read_text(encoding="utf-8")
+            if prev_script_resolved is not None and prev_script_resolved.exists()
             else generate_flange_coupling_script(
                 FlangeCouplingParams(), version_tag="reference_template"
             )
@@ -247,17 +270,20 @@ class DesignSessionManager:
 
         # 4. Execute CAD Modeling Code in Restricted Sandbox + Run 10-Gate Verification
         prev_insp: GeometryInspectionSummary | None = None
-        if prev_ver is not None and Path(prev_ver.step_path).exists() and Path(prev_ver.stl_path).exists():
-            try:
-                prev_insp = inspect_exported_geometry(
-                    step_path=Path(prev_ver.step_path),
-                    stl_path=Path(prev_ver.stl_path),
-                    expected_bolt_radius_mm=prev_ver.params.bolt_hole_diameter_mm / 2.0,
-                    expected_bore_radius_mm=prev_ver.params.bore_diameter_mm / 2.0,
-                    density_g_cm3=prev_ver.params.material_density_g_cm3,
-                )
-            except Exception:
-                prev_insp = None
+        if prev_ver is not None:
+            p_step = self.resolve_artifact_path(prev_ver.version_id, prev_ver.step_path)
+            p_stl = self.resolve_artifact_path(prev_ver.version_id, prev_ver.stl_path)
+            if p_step.exists() and p_stl.exists():
+                try:
+                    prev_insp = inspect_exported_geometry(
+                        step_path=p_step,
+                        stl_path=p_stl,
+                        expected_bolt_radius_mm=prev_ver.params.bolt_hole_diameter_mm / 2.0,
+                        expected_bore_radius_mm=prev_ver.params.bore_diameter_mm / 2.0,
+                        density_g_cm3=prev_ver.params.material_density_g_cm3,
+                    )
+                except Exception:
+                    prev_insp = None
 
         part_stem = f"flange_coupling_{ver_id}"
         code_origin = "parametric_template"
@@ -363,8 +389,8 @@ class DesignSessionManager:
             else []
         )
         old_script_for_diff = (
-            Path(prev_ver.script_path).read_text(encoding="utf-8")
-            if prev_ver is not None and Path(prev_ver.script_path).exists()
+            prev_script_resolved.read_text(encoding="utf-8")
+            if prev_script_resolved is not None and prev_script_resolved.exists()
             else ""
         )
         code_diff_txt = compute_code_diff(
@@ -398,11 +424,11 @@ class DesignSessionManager:
             params=candidate_params,
             param_diffs=param_diffs,
             engineering_notes=notes,
-            script_path=str(sandbox_res.script_path or (ver_dir / "model_script.py")),
-            code_diff_path=str(code_diff_path),
-            step_path=str(sandbox_res.step_path or (ver_dir / f"{part_stem}.step")),
-            stl_path=str(sandbox_res.stl_path or (ver_dir / f"{part_stem}.stl")),
-            validation_report_path=str(val_json_path),
+            script_path=self._to_portable_path_str(sandbox_res.script_path or (ver_dir / "model_script.py")),
+            code_diff_path=self._to_portable_path_str(code_diff_path),
+            step_path=self._to_portable_path_str(sandbox_res.step_path or (ver_dir / f"{part_stem}.step")),
+            stl_path=self._to_portable_path_str(sandbox_res.stl_path or (ver_dir / f"{part_stem}.stl")),
+            validation_report_path=self._to_portable_path_str(val_json_path),
             validation=val_report,
             agent_tasks=agent_tasks,
             sandbox_elapsed_ms=sandbox_res.elapsed_ms,
@@ -444,9 +470,9 @@ class DesignSessionManager:
         script_dst = ver_dir / "model_script.py"
         params_dst = ver_dir / "params.json"
 
-        shutil.copy2(target.step_path, step_dst)
-        shutil.copy2(target.stl_path, stl_dst)
-        shutil.copy2(target.script_path, script_dst)
+        shutil.copy2(self.resolve_artifact_path(target.version_id, target.step_path), step_dst)
+        shutil.copy2(self.resolve_artifact_path(target.version_id, target.stl_path), stl_dst)
+        shutil.copy2(self.resolve_artifact_path(target.version_id, target.script_path), script_dst)
         params_dst.write_text(
             json.dumps(target.params.model_dump(mode="json"), ensure_ascii=False, indent=2),
             encoding="utf-8",
@@ -457,9 +483,14 @@ class DesignSessionManager:
             if current is not None
             else []
         )
+        cur_script = (
+            self.resolve_artifact_path(current.version_id, current.script_path)
+            if current is not None
+            else None
+        )
         old_code = (
-            Path(current.script_path).read_text(encoding="utf-8")
-            if current is not None and Path(current.script_path).exists()
+            cur_script.read_text(encoding="utf-8")
+            if cur_script is not None and cur_script.exists()
             else ""
         )
         new_code = Path(script_dst).read_text(encoding="utf-8")
@@ -489,11 +520,11 @@ class DesignSessionManager:
             params=target.params,
             param_diffs=param_diffs,
             engineering_notes=[f"已从 {current.version_id if current else 'none'} 回滚至 {target_version_id}"],
-            script_path=str(script_dst),
-            code_diff_path=str(code_diff_path),
-            step_path=str(step_dst),
-            stl_path=str(stl_dst),
-            validation_report_path=str(val_json_path),
+            script_path=self._to_portable_path_str(script_dst),
+            code_diff_path=self._to_portable_path_str(code_diff_path),
+            step_path=self._to_portable_path_str(step_dst),
+            stl_path=self._to_portable_path_str(stl_dst),
+            validation_report_path=self._to_portable_path_str(val_json_path),
             validation=target.validation,
             agent_tasks=[
                 {

@@ -121,13 +121,11 @@ def test_end_to_end_session_iterations_and_rollback(tmp_path: Path) -> None:
     work_root = tmp_path / "harness"
     sess_dir = tmp_path / "sessions" / "e2e_test"
     bridge = AgentCADHarnessBridge(
-        hunter_root=Path("d:/hunter"),
         work_root=work_root,
     )
     mgr = DesignSessionManager(
         session_dir=sess_dir,
         bridge=bridge,
-        hunter_root=Path("d:/hunter"),
     )
     try:
         v1 = mgr.run_iteration(
@@ -169,7 +167,7 @@ def test_end_to_end_session_iterations_and_rollback(tmp_path: Path) -> None:
         assert v4.params.bore_diameter_mm == 20.0
         assert v4.params.flange_outer_diameter_mm == 80.0
         assert v4.params.bolt_hole_count == 4
-        assert Path(v4.step_path).exists()
+        assert mgr.resolve_artifact_path(v4.version_id, v4.step_path).exists()
 
         # Verify L3 manual queue bundle creation on conflict in offline mode
         ref_script = generate_flange_coupling_script(v1.params)
@@ -183,6 +181,31 @@ def test_end_to_end_session_iterations_and_rollback(tmp_path: Path) -> None:
         assert rep_out is None
         assert l3_tel.complexity_level == "L3"
         assert (work_root / "work" / l3_tel.task_id / "TASK.md").exists()
+    finally:
+        mgr.close()
+        bridge.close()
+
+
+def test_standalone_clone_fallback_mode(tmp_path: Path) -> None:
+    """Ensure AgentCAD works out-of-the-box when cloned standalone without parent Hunter configs."""
+    bridge = AgentCADHarnessBridge(
+        work_root=tmp_path / "standalone_rt",
+        force_standalone=True,
+    )
+    mgr = DesignSessionManager(
+        session_dir=tmp_path / "standalone_sess",
+        bridge=bridge,
+    )
+    try:
+        assert bridge.standalone_mode is True
+        v1 = mgr.run_iteration(
+            "设计一个轴径20mm、法兰外径80mm、4个均布螺栓安装孔的法兰联轴器。",
+            use_llm=True,
+        )
+        assert v1.validation.passed
+        assert mgr.resolve_artifact_path(v1.version_id, v1.stl_path).exists()
+        ov = bridge.get_telemetry_overview()
+        assert ov["task_count"] >= 1
     finally:
         mgr.close()
         bridge.close()

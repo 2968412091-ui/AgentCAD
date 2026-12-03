@@ -242,9 +242,9 @@ def main() -> None:
 
     with col_3d:
         st.subheader(f"2. 真实三维 CAD 模型视口 ({view_ver.version_id})")
-        stl_file = Path(view_ver.stl_path)
-        step_file = Path(view_ver.step_path)
-        script_file = Path(view_ver.script_path)
+        stl_file = mgr.resolve_artifact_path(view_ver.version_id, view_ver.stl_path)
+        step_file = mgr.resolve_artifact_path(view_ver.version_id, view_ver.step_path)
+        script_file = mgr.resolve_artifact_path(view_ver.version_id, view_ver.script_path)
 
         if stl_file.exists():
             viewer_html = build_webgl_stl_viewer_html(
@@ -363,7 +363,7 @@ def main() -> None:
             st.code(code_txt, language="python", line_numbers=True)
         with c_right:
             st.markdown("**相对上一版本的代码变更补丁 (`code_diff.patch`)**")
-            diff_file = Path(view_ver.code_diff_path)
+            diff_file = mgr.resolve_artifact_path(view_ver.version_id, view_ver.code_diff_path)
             patch_txt = diff_file.read_text(encoding="utf-8") if diff_file.exists() else ""
             st.code(patch_txt or "# 无差异", language="diff")
 

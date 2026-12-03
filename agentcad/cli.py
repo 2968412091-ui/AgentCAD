@@ -24,8 +24,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--hunter-root",
-        default="d:/hunter",
-        help="Root directory of Hunter Agent Harness configs",
+        default=None,
+        help="Optional root directory of Hunter Agent Harness configs (auto-detected if omitted)",
     )
     parser.add_argument(
         "--sessions-root",

@@ -1,7 +1,9 @@
 # 项目展示：AgentCAD -- 当机械参数化设计遇上异构 Agent Vibe Coding
 
 > 适用发布平台：GitHub / AtomGit / 知乎技术专栏 / 个人工程主页  
-> 作者背景：机械工程（农业机械与智能装备方向） | CAD 参数化建模 & 工程仿真 & Python 多 Agent 架构
+> 作者：orange | 专业背景：机械工程（农业机械与智能装备方向） | CAD 参数化建模 & 工程仿真 & Python 多 Agent 架构
+
+![三阶段模型演进对比](../artifacts/deliverables/model_evolution_v1_v2_v3.png)
 
 ---
 
