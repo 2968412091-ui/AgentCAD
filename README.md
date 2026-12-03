@@ -24,19 +24,19 @@ AgentCAD 是一个面向机械零件参数化设计与自然语言增量迭代�
 ![Vibe Coding 代码演化与补丁](artifacts/deliverables/screenshots/ui_02_vibe_code_and_diff.png)
 
 ### 1.3 异构 Agent 任务队列与真实 Token / 成本账本
-接入自研 Hunter 异构调度底座 SQLite 状态机，实时记录每次调用的输入/输出 Token、耗时与精确成本（三轮完整在线迭代总消耗仅 `¥0.1549 CNY` / `$0.0212 USD`）：
+接入自研异构多 Agent 协作底座的 SQLite 状态机，实时记录每次调用的输入/输出 Token、耗时与精确成本（三轮完整在线迭代总消耗仅 `¥0.1549 CNY` / `$0.0212 USD`）：
 
-![Hunter 任务队列与成本账本](artifacts/deliverables/screenshots/ui_03_hunter_queue_and_telemetry.png)
+![异构 Agent 任务队列与成本账本](artifacts/deliverables/screenshots/ui_03_agent_queue_and_telemetry.png)
 
 ---
 
 ## 2. 系统架构与异构 Agent 分工 (L0-L4)
 
-本项目优先复用自研 **Hunter 异构 Agent Harness**（SQLite WAL 乐观锁状态机、租约管理、`BudgetLedger` 预算熔断器、`ValidatorRegistry` 确定性验收注册表），同时内置**独立克隆兼容垫片（Standalone Adapter）**，确保外部评审单独 `git clone` 本仓库也能零配置直接运行全部测试与三维界面。
+本项目优先复用自研**异构多 Agent 协作底座（Heterogeneous Multi-Agent Harness）**（包含 SQLite WAL 乐观锁状态机、租约管理、`BudgetLedger` 预算熔断器、`ValidatorRegistry` 确定性验收注册表），同时内置**独立克隆兼容垫片（Standalone Adapter）**，确保外部评审单独 `git clone` 本仓库也能零配置直接运行全部测试与三维界面。
 
 ```mermaid
 flowchart LR
-    NL["用户自然语言需求 / 修改指令"] --> BRIDGE["AgentCAD Harness Bridge<br/>(Hunter 状态机 / 独立兼容垫片)"]
+    NL["用户自然语言需求 / 修改指令"] --> BRIDGE["AgentCAD Harness Bridge<br/>(异构任务状态机 / 独立兼容垫片)"]
     BRIDGE -->|L1/L2 cad.vibe_turn| LOW["低成本 Agent<br/>lab_qwen3_8b / gemini_flash<br/>(+ 确定性工程语义引擎)"]
     LOW --> PARAMS["统一工程参数模型<br/>FlangeCouplingParams + Pint 单位换算"]
     PARAMS --> PRE["L0 前置机械约束检查<br/>壁厚 / PCD 孔位干涉 / 孔径规格防混用"]

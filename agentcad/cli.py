@@ -23,9 +23,11 @@ def build_parser() -> argparse.ArgumentParser:
         description="AgentCAD: Natural-language parametric mechanical CAD system",
     )
     parser.add_argument(
+        "--harness-root",
         "--hunter-root",
+        dest="hunter_root",
         default=None,
-        help="Optional root directory of Hunter Agent Harness configs (auto-detected if omitted)",
+        help="Optional root directory of parent multi-agent harness configs (auto-detected if omitted)",
     )
     parser.add_argument(
         "--sessions-root",
@@ -47,7 +49,7 @@ def build_parser() -> argparse.ArgumentParser:
     rb_p.add_argument("--session", default="demo_flange_coupling", help="Session ID")
     rb_p.add_argument("--to", required=True, dest="target_version", help="Target version ID (e.g. v001)")
 
-    st_p = sub.add_parser("status", help="Show session versions and Hunter task/token telemetry")
+    st_p = sub.add_parser("status", help="Show session versions and multi-agent task/token telemetry")
     st_p.add_argument("--session", default="demo_flange_coupling", help="Session ID")
 
     ui_p = sub.add_parser("ui", help="Launch Streamlit 3D engineering workbench")

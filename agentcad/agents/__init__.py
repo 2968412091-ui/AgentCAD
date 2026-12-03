@@ -1,1 +1,1 @@
-"""Agent adapters, NL parameter extraction, Vibe Coding prompts, and Hunter harness bridge."""
+"""Agent adapters, NL parameter extraction, Vibe Coding prompts, and multi-agent harness bridge."""

@@ -115,9 +115,9 @@ def main() -> None:
         }
         </style>
         <div class="eng-banner">
-            <h3 style="margin:0;">AgentCAD | 基于异构 Agent Harness 的自然语言参数化机械设计系统</h3>
+            <h3 style="margin:0;">AgentCAD | 基于异构多 Agent 协作底座的自然语言参数化机械设计系统</h3>
             <div style="font-size:0.86rem; color:#cbd5e1; margin-top:4px;">
-                内核: CadQuery 2.8 (OpenCASCADE 7.9 B-Rep) | 调度底座: Hunter SQLite 状态机 + BudgetedGenAI 守卫 | 零件: 参数化凸缘法兰联轴器
+                内核: CadQuery 2.8 (OpenCASCADE 7.9 B-Rep) | 调度底座: 异构任务状态机 + BudgetedGenAI 预算守卫 | 零件: 参数化凸缘法兰联轴器
             </div>
         </div>
         """,
@@ -132,9 +132,9 @@ def main() -> None:
         active_session_id = new_sess_name.strip() if new_sess_name.strip() else selected_session
 
         use_online_llm = st.toggle(
-            "启用 Hunter 在线异构 Agent (gemini_flash / L3 升级)",
+            "启用在线异构 Agent 协同 (低成本提取 / L3 升级)",
             value=True,
-            help="开启后通过 Hunter Dispatcher 调用受 $0.50/天预算守卫保护的在线模型执行参数提取与 Vibe Coding；关闭则使用零 Token 确定性工程语义引擎。",
+            help="开启后通过异构任务调度器调用受 $0.50/天预算守卫保护的在线模型执行参数提取与 Vibe Coding；关闭则使用零 Token 确定性工程语义引擎。",
         )
 
         bridge = AgentCADHarnessBridge(hunter_root=HUNTER_ROOT)
@@ -334,7 +334,7 @@ def main() -> None:
             "4. 自动几何验收报告 (10 Gates)",
             "5. AI 生成建模代码与版本 Diff",
             "6. 迭代历史记录",
-            "7. Hunter Agent 队列与成本账本",
+            "7. 异构 Agent 队列与成本账本",
         ]
     )
 
@@ -384,7 +384,7 @@ def main() -> None:
         st.dataframe(pd.DataFrame(hist_rows), use_container_width=True, hide_index=True)
 
     with tab_agent:
-        st.markdown("**Hunter SQLite 状态机任务队列记录 (`tasks` 表)**")
+        st.markdown("**异构 Agent 状态机任务队列记录 (`tasks` 表)**")
         if telemetry["tasks"]:
             st.dataframe(pd.DataFrame(telemetry["tasks"]), use_container_width=True, hide_index=True)
         else:

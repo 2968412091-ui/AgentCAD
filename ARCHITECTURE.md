@@ -1,11 +1,11 @@
-# ARCHITECTURE.md — AgentCAD 系统架构
+# ARCHITECTURE.md -- AgentCAD 系统架构
 
 ## 1. 总体数据流与异构分级协同
 
 ```mermaid
 flowchart TD
-    U["用户自然语言需求 / 迭代修改指令"] --> BRIDGE["AgentCAD Orchestrator<br/>(复用 hunter.core 队列 + 预算账本)"]
-    BRIDGE -->|cad.extract_params L1/L2| W_LOW["低成本 Agent<br/>lab_qwen3_8b / gemini_flash<br/>(+ 离线确定性正则兜底)"]
+    U["用户自然语言需求 / 迭代修改指令"] --> BRIDGE["AgentCAD Orchestrator<br/>(复用异构多 Agent 任务队列 + 预算账本)"]
+    BRIDGE -->|cad.vibe_turn L1/L2| W_LOW["低成本 Agent<br/>lab_qwen3_8b / gemini_flash<br/>(+ 离线确定性工程语义兜底)"]
     W_LOW --> PATCH["结构化工程参数 & 增量 Patch<br/>FlangeCouplingParams (Pydantic + Pint)"]
     PATCH --> L0_PRE["L0 前置工程约束验证器<br/>壁厚 / PCD 干涉 / 螺纹孔与间隙孔区分 / 倒角边界"]
     L0_PRE -->|参数冲突超限| ESC["升级 L3 任务队列 (cad.diagnose_repair)<br/>codex_exec / gemini_pro / manual"]
@@ -21,10 +21,10 @@ flowchart TD
 ## 2. 目录结构
 
 ```text
-d:\hunter\agentcad\
+AgentCAD/
 ├── agentcad/
 │   ├── __init__.py
-│   ├── cli.py                  # 命令行入口：建模、自然语言迭代、验证、队列调度、界面启动
+│   ├── cli.py                  # 命令行入口：建模、自然语言迭代、验证、队列状态、界面启动
 │   ├── core/
 │   │   ├── schema.py           # 统一参数模型 FlangeCouplingParams、螺栓孔标准表、版本快照与 Diff
 │   │   ├── units.py            # 基于 Pint 的长度/角度量纲归一化工具
@@ -38,18 +38,18 @@ d:\hunter\agentcad\
 │   ├── agents/
 │   │   ├── prompts.py          # L1 参数提取 / L2 代码迭代 / L3 几何排障最小上下文 Prompt
 │   │   ├── nl_parser.py        # LLM 结构化提取 + 确定性工程语义规则引擎（支持零成本/离线回退）
-│   │   └── harness_bridge.py   # 对接 hunter.core (Database, TaskStateMachine, BudgetLedger, Dispatcher)
+│   │   └── harness_bridge.py   # 对接异构多 Agent 任务状态机、预算熔断器与独立克隆兼容垫片
 │   └── frontend/
 │       ├── app.py              # Streamlit 工程设计界面
-│       └── viewer3d.py         # 内嵌 Three.js / WebGL 二进制 STL 三维交互视口组件
+│       └── viewer3d.py         # 零 CDN 原生 WebGL 二进制 STL 三维交互视口组件
 ├── skills/
 │   └── parametric-cad/SKILL.md # 参数化机械零件建模与公差孔系规范技能包
 ├── examples/                   # 标准示例参数配置与三轮自然语言迭代演示脚本
-├── tests/                      # L0 参数、CAD 建模、几何验收、NL 迭代、Hunter 队列集成全套单测
+├── tests/                      # L0 参数、CAD 建模、几何验收、NL 迭代、队列集成全套单测
 ├── artifacts/                  # 真实生成的 STEP、STL、JSON、Python 建模代码、验证报告、截图
 └── docs/                       # 环境审计报告、投递展示文案、60-120s 演示视频脚本
 ```
 
-## 3. 与 Hunter 基础设施的边界契约
-- `hunter/core/` 保持 100% 业务无关。
-- `agentcad/agents/harness_bridge.py` 直接导入 `hunter.core.{db, config, models, state, budget, cache, validator, dispatcher}` 与 `hunter.adapters.{gemini_api, codex_exec, openai_compat, manual}`，将每一次自然语言参数提取（`cad.extract_params`）、Vibe Coding 代码生成/修改（`cad.codegen`）及复杂几何诊断修复（`cad.diagnose_repair`）作为标准 `Task` 写入 SQLite 状态机，自动记录真实 Token 与 CNY/USD 成本。
+## 3. 与异构多 Agent 协作底座的边界契约
+- 核心任务调度底座保持 100% 业务无关，不在通用内核中耦合具体机械零件逻辑。
+- `agentcad/agents/harness_bridge.py` 通过适配器接入底层 SQLite 状态机、租约机制、预算账本与确定性 Schema 验收器（同时内置独立克隆模式 `_StandaloneTaskStore`），将每一次自然语言参数提取与代码演化（`cad.vibe_turn`）及复杂几何诊断修复（`cad.diagnose_repair`）作为标准结构化任务持久化并记录真实 Token/成本。
