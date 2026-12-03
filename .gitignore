@@ -1,6 +1,7 @@
 # Runtime & secrets — never commit
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 *.db
 *.db-wal
@@ -11,4 +12,5 @@ secrets/
 .venv/
 venv/
 artifacts/runtime_tmp/
+artifacts/harness_runtime/
 logs/*.tmp
